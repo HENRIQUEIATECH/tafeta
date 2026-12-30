@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TAFETA טַפְטָ — Ornamento em Hebraico</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Clássicas e Serifadas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            grafite: {
+              DEFAULT: '#363636',
+              escuro: '#2F2F2F',
+              suave: '#5A5A5A',
+              borda: '#D8D6D2'
+            }
+          },
+          fontFamily: {
+            titulo: ['"Playfair Display"', 'Georgia', 'serif'],
+            subtitulo: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            texto: ['"Lora"', 'Georgia', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Configurações gerais e rolagem suave */
+    html {
+      scroll-behavior: smooth;
+      background-color: #FFFFFF;
+      color: #363636;
+    }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background-color: #FFFFFF;
+      color: #363636;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Direção correta para caracteres hebraicos */
+    .hebraico {
+      direction: rtl;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    /* Fundo estilizado Banner 1 (Amanhecer / Natureza sutil em tons neutros e grafite) */
+    .banner-esperanca {
+      background-color: #2F2F2F;
+      background-image: 
+        linear-gradient(rgba(36, 36, 36, 0.72), rgba(47, 47, 47, 0.80)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 600' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%236c6964'/%3E%3Cstop offset='55%25' stop-color='%23a39d93'/%3E%3Cstop offset='100%25' stop-color='%23d4cfc7'/%3E%3C/linearGradient%3E%3CradialGradient id='sun' cx='50%25' cy='48%25' r='35%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.65'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1440' height='600' fill='url(%23sky)'/%3E%3Ccircle cx='720' cy='280' r='320' fill='url(%23sun)'/%3E%3Cpath d='M0,430 Q260,360 540,420 T1080,390 T1440,435 L1440,600 L0,600 Z' fill='%234a4844' opacity='0.55'/%3E%3Cpath d='M0,475 Q320,410 680,465 T1220,440 T1440,480 L1440,600 L0,600 Z' fill='%232f2f2f' opacity='0.8'/%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* Fundo estilizado Banner 2 (Luz / Céu suave em textura clássica) */
+    .banner-oracao {
+      background-color: #2c2c2c;
+      background-image: 
+        linear-gradient(rgba(30, 30, 30, 0.76), rgba(38, 38, 38, 0.84)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 600' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3CradialGradient id='light' cx='50%25' cy='15%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%23e8e4dc' stop-opacity='0.6'/%3E%3Cstop offset='50%25' stop-color='%237a7670' stop-opacity='0.3'/%3E%3Cstop offset='100%25' stop-color='%23242424' stop-opacity='0.9'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1440' height='600' fill='%23333230'/%3E%3Crect width='1440' height='600' fill='url(%23light)'/%3E%3Cpath d='M720,0 L420,600 M720,0 L580,600 M720,0 L860,600 M720,0 L1020,600' stroke='%23ffffff' stroke-opacity='0.06' stroke-width='45'/%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* Transição suave do modal de oração */
+    .modal-transicao {
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .modal-conteudo {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    }
+    .modal-aberto {
+      opacity: 1;
+      visibility: visible;
+    }
+    .modal-aberto .modal-conteudo {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    .modal-fechado {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .modal-fechado .modal-conteudo {
+      transform: translateY(16px) scale(0.98);
+      opacity: 0;
+    }
+
+    /* Linha ornamental fina */
+    .ornamento-linha {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+    .ornamento-linha::before,
+    .ornamento-linha::after {
+      content: "";
+      height: 1px;
+      width: 60px;
+      background-color: currentColor;
+      opacity: 0.35;
+    }
+
+    /* Destaque sutil nos links do menu */
+    .nav-link {
+      position: relative;
+      padding-bottom: 4px;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background-color: #2F2F2F;
+      transition: width 0.25s ease;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+  </style>
+</head>
+<body id="inicio" class="bg-white text-grafite selection:bg-grafite selection:text-white">
+
+  <!-- 1. CABEÇALHO (HEADER) -->
+  <header class="w-full bg-white pt-12 pb-6 px-6 text-center">
+    <div class="max-w-[960px] mx-auto">
+      <a href="#inicio" class="inline-block focus:outline-none">
+        <h1 class="font-titulo text-4xl sm:text-5xl md:text-[3.4rem] font-normal tracking-[0.16em] text-grafite-escuro leading-tight">
+          TAFETA <span class="hebraico font-normal tracking-normal ml-1 sm:ml-2">תפּת</span>
+        </h1>
+      </a>
+      <p class="font-subtitulo italic text-lg sm:text-xl tracking-[0.22em] text-grafite-suave mt-3 uppercase">
+        Ornamento em Hebraico
+      </p>
+
+      <!-- Linha divisória fina e clássica -->
+      <div class="mt-8 mb-4 max-w-[760px] mx-auto border-t border-grafite-borda"></div>
+    </div>
+  </header>
+
+  <!-- 2. MENU DE NAVEGAÇÃO -->
+  <nav aria-label="Navegação Principal" class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-sm border-b border-grafite-borda/60">
+    <div class="max-w-[960px] mx-auto px-6">
+      <!-- Botão Hambúrguer (Mobile) -->
+      <div class="flex items-center justify-between md:hidden py-3">
+        <span class="font-subtitulo text-sm tracking-[0.2em] uppercase text-grafite-suave">Menu</span>
+        <button id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" class="p-2 text-grafite-escuro focus:outline-none">
+          <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path>
+          </svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Links Desktop -->
+      <ul class="hidden md:flex items-center justify-center flex-wrap gap-x-9 gap-y-2 py-4 font-subtitulo text-[0.95rem] tracking-[0.16em] uppercase text-grafite">
+        <li><a href="#inicio" class="nav-link hover:text-grafite-escuro transition-colors">Início</a></li>
+        <li><a href="#missoes" class="nav-link hover:text-grafite-escuro transition-colors">Missões Mundiais</a></li>
+        <li><a href="#oracao" class="nav-link hover:text-grafite-escuro transition-colors">Oração</a></li>
+        <li><a href="#missionario" class="nav-link hover:text-grafite-escuro transition-colors">Missionário Potassi</a></li>
+        <li><a href="#livro" class="nav-link hover:text-grafite-escuro transition-colors">Livro</a></li>
+        <li><a href="#contato" class="nav-link hover:text-grafite-escuro transition-colors">Contato</a></li>
+      </ul>
+
+      <!-- Links Mobile (Expansível) -->
+      <ul id="mobile-menu" class="hidden md:hidden flex-col items-center gap-4 pb-5 pt-2 font-subtitulo text-base tracking-[0.18em] uppercase text-grafite border-t border-grafite-borda/50">
+        <li><a href="#inicio" class="mobile-nav-link block py-1 hover:text-grafite-escuro">Início</a></li>
+        <li><a href="#missoes" class="mobile-nav-link block py-1 hover:text-grafite-escuro">Missões Mundiais</a></li>
+        <li><a href="#oracao" class="mobile-nav-link block py-1 hover:text-grafite-escuro">Oração</a></li>
+        <li><a href="#missionario" class="mobile-nav-link block py-1 hover:text-grafite-escuro">Missionário Potassi</a></li>
+        <li><a href="#livro" class="mobile-nav-link block py-1 hover:text-grafite-escuro">Livro</a></li>
+        <li><a href="#contato" class="mobile-nav-link block py-1 hover:text-grafite-escuro">Contato</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 3. BANNER 1 (FUNDO TOTAL / FULL-WIDTH) — VERSÍCULO DE ESPERANÇA -->
+  <section class="banner-esperanca w-full py-24 sm:py-32 md:py-36 px-6 text-center text-white">
+    <div class="max-w-[900px] mx-auto">
+      <div class="ornamento-linha text-white/80 mb-8">
+        <svg class="w-4 h-4 opacity-80" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+        </svg>
+      </div>
+      <blockquote class="font-titulo text-2xl sm:text-3xl md:text-[2.35rem] font-normal leading-relaxed sm:leading-[1.55] tracking-wide text-white/95">
+        “Porque eu bem sei os pensamentos que penso de vós, diz o Senhor; pensamentos de paz, e não de mal, para vos dar o fim que esperais.”
+      </blockquote>
+      <cite class="block not-italic font-subtitulo text-lg sm:text-xl tracking-[0.2em] uppercase text-white/80 mt-8">
+        — Jeremias 29:11
+      </cite>
+    </div>
+  </section>
+
+  <!-- 4. SEÇÃO MISSÕES MUNDIAIS -->
+  <section id="missoes" class="w-full py-20 sm:py-24 md:py-28 px-6 bg-white">
+    <div class="max-w-[900px] mx-auto text-center">
+      <p class="font-subtitulo text-sm tracking-[0.24em] uppercase text-grafite-suave mb-3">
+        O Chamado às Nações
+      </p>
+      <h2 class="font-titulo text-3xl sm:text-4xl font-normal text-grafite-escuro tracking-wide">
+        Missões Mundiais e o Ide de Jesus Cristo
+      </h2>
+      <div class="w-16 h-[1px] bg-grafite-escuro/35 mx-auto my-8"></div>
+
+      <div class="max-w-[760px] mx-auto space-y-6 text-base sm:text-[1.08rem] leading-[1.9] text-grafite">
+        <p>
+          O coração das Missões Mundiais bate no ritmo do grande comissionamento deixado por nosso Senhor:
+          <em class="font-subtitulo text-xl sm:text-[1.28rem] text-grafite-escuro">“Ide por todo o mundo e pregai o evangelho a toda criatura.”</em>
+          (Marcos 16:15). Esse chamado não conhece fronteiras, idiomas ou barreiras culturais; é um convite eterno para anunciar a luz que transforma corações e restaura vidas.
+        </p>
+        <p>
+          O propósito deste projeto é <strong class="font-medium text-grafite-escuro">somente levar a palavra de Deus e os ensinamentos de Jesus</strong>.
+          Não há interesses comerciais, fins lucrativos ou promessas humanas — apenas o desejo sincero e reverente de semear fé, amor, graça e esperança às nações, honrando o Evangelho em sua pureza e simplicidade.
+        </p>
+      </div>
+
+      <!-- Citação Clássica: João 3:16 -->
+      <div class="max-w-[760px] mx-auto mt-14 pt-10 pb-10 px-6 sm:px-10 border-l-2 border-grafite-escuro/60 bg-[#FAF9F7] text-left">
+        <blockquote class="font-subtitulo italic text-2xl sm:text-[1.75rem] leading-[1.55] text-grafite-escuro">
+          “Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.”
+        </blockquote>
+        <cite class="block not-italic font-subtitulo text-base sm:text-lg tracking-[0.2em] uppercase text-grafite-suave mt-5">
+          — João 3:16
+        </cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. BANNER 2 (FUNDO TOTAL / FULL-WIDTH) — CONVITE À ORAÇÃO -->
+  <section id="oracao" class="banner-oracao w-full py-24 sm:py-32 px-6 text-center text-white">
+    <div class="max-w-[820px] mx-auto">
+      <p class="font-subtitulo text-sm tracking-[0.26em] uppercase text-white/75 mb-4">
+        Um Momento de Paz
+      </p>
+      <h2 class="font-titulo text-3xl sm:text-4xl font-normal tracking-wide text-white mb-6">
+        Convite à Oração
+      </h2>
+      <div class="w-12 h-[1px] bg-white/40 mx-auto mb-8"></div>
+      <p class="font-texto text-base sm:text-[1.1rem] leading-[1.9] text-white/90 max-w-[680px] mx-auto mb-10">
+        Faça uma pausa em meio à pressa do dia. Feche os olhos, respire fundo e fale com Deus em silêncio.
+        Abra o seu coração sem receios e permita que Deus, o Eterno, toque sua história e realize uma
+        <em class="font-subtitulo text-xl sm:text-[1.3rem] text-white">novidade de vida</em> em seu caminho.
+      </p>
+      <button id="btn-abrir-oracao" type="button" class="inline-block font-subtitulo text-base sm:text-lg tracking-[0.2em] uppercase border border-white/80 text-white px-9 py-3.5 rounded-sm hover:bg-white hover:text-grafite-escuro transition-all duration-300 focus:outline-none focus:ring-1 focus:ring-white">
+        Fazer uma Oração
+      </button>
+    </div>
+  </section>
+
+  <!-- 6. SEÇÃO MISSIONÁRIO POTASSI E O LIVRO -->
+  <section id="missionario" class="w-full py-20 sm:py-24 md:py-28 px-6 bg-white">
+    <div class="max-w-[960px] mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-14 items-center">
+        
+        <!-- Coluna da Imagem (Moldura Clássica para PNG do Missionário Potassi) -->
+        <div class="md:col-span-5 flex flex-col items-center">
+          <div class="w-full max-w-[340px] p-3 border border-grafite-borda bg-white shadow-sm">
+            <div class="aspect-[4/5] w-full bg-[#F7F6F4] border border-grafite-borda/60 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+              <!-- Silhueta/Placeholder SVG elegante (substitua pela tag <img> real com missionario-potassi.png) -->
+              <svg class="w-28 h-28 text-grafite-suave/40 mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path stroke-linecap="round" d="M4.5 20c1.2-4 4.3-6 7.5-6s6.3 2 7.5 6"></path>
+              </svg>
+              <p class="font-subtitulo italic text-lg text-grafite-suave">Missionário Potassi</p>
+              <p class="text-xs text-grafite-suave/70 mt-2 tracking-wide">
+                Substituir por <span class="font-mono">missionario-potassi.png</span>
+              </p>
+            </div>
+          </div>
+          <figcaption class="font-subtitulo italic text-sm text-grafite-suave mt-3 text-center">
+            A serviço do Evangelho entre as nações
+          </figcaption>
+        </div>
+
+        <!-- Coluna do Texto -->
+        <div class="md:col-span-7 text-center md:text-left">
+          <p class="font-subtitulo text-sm tracking-[0.24em] uppercase text-grafite-suave mb-2">
+            Vocação e Testemunho
+          </p>
+          <h2 class="font-titulo text-3xl sm:text-4xl font-normal text-grafite-escuro tracking-wide">
+            Missionário Potassi
+          </h2>
+          <div class="w-14 h-[1px] bg-grafite-escuro/35 mx-auto md:mx-0 my-6"></div>
+
+          <p class="text-base sm:text-[1.06rem] leading-[1.9] text-grafite mb-5">
+            Atendendo com fé e entrega ao chamado de Jesus Cristo, o Missionário Potassi tem dedicado sua vida a anunciar o Evangelho e levar uma palavra de consolo e salvação a diferentes povos.
+          </p>
+          <p class="text-base sm:text-[1.06rem] leading-[1.9] text-grafite mb-8">
+            Ao longo de sua caminhada ministerial, já teve a graça de pregar a Palavra de Deus nos
+            <strong class="font-medium text-grafite-escuro">Estados Unidos, Uruguai, Argentina, Europa e Brasil</strong>,
+            testemunhando o cuidado fiel do Eterno em cada nação visitada.
+          </p>
+
+          <!-- Destaque do Livro -->
+          <div id="livro" class="pt-7 border-t border-grafite-borda">
+            <h3 class="font-titulo text-xl sm:text-2xl font-normal text-grafite-escuro mb-3">
+              O Livro
+            </h3>
+            <p class="text-sm sm:text-[0.98rem] leading-[1.85] text-grafite-suave mb-6">
+              Uma obra que reúne reflexões de fé, propósito e caminhada com Deus, convidando o leitor a meditar sobre os sonhos que o Criador deposita no coração humano e a viver uma jornada guiada pela esperança.
+            </p>
+            <a href="https://iartium.com/ecantodosonho/" target="_blank" rel="noopener noreferrer" class="inline-block font-subtitulo text-base tracking-[0.18em] uppercase border border-grafite-escuro text-grafite-escuro px-8 py-3 rounded-sm hover:bg-grafite-escuro hover:text-white transition-all duration-300">
+              Conhecer o Livro
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. RODAPÉ (FOOTER) -->
+  <footer id="contato" class="w-full bg-white border-t border-grafite-borda py-12 px-6 text-center">
+    <div class="max-w-[900px] mx-auto space-y-3">
+      <p class="font-titulo text-xl tracking-[0.14em] text-grafite-escuro">
+        TAFETA <span class="hebraico tracking-normal ml-1">תפּת</span>
+      </p>
+      <p class="font-subtitulo text-sm sm:text-base tracking-[0.12em] text-grafite-suave">
+        <a href="https://iartium.com/tafeta/" target="_blank" rel="noopener noreferrer" class="hover:text-grafite-escuro underline underline-offset-4 decoration-grafite-borda transition-colors">
+          https://iartium.com/tafeta/
+        </a>
+      </p>
+      <p class="font-texto text-xs sm:text-sm text-grafite-suave/80 pt-3">
+        © <span id="ano-atual"></span> TAFETA תפּת — Ornamento em Hebraico • Somente a Palavra de Deus e os ensinamentos de Jesus.
+      </p>
+    </div>
+  </footer>
+
+  <!-- MODAL ELEGANTE DE ORAÇÃO -->
+  <div id="modal-oracao" class="modal-transicao modal-fechado fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-oracao">
+    <div class="modal-conteudo relative w-full max-w-[600px] bg-white border border-grafite-borda p-8 sm:p-12 text-center shadow-2xl rounded-sm">
+      <!-- Botão Fechar (X) -->
+      <button id="btn-fechar-oracao" type="button" aria-label="Fechar oração" class="absolute top-4 right-4 p-2 text-grafite-suave hover:text-grafite-escuro transition-colors focus:outline-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <p class="font-subtitulo text-xs tracking-[0.26em] uppercase text-grafite-suave mb-2">
+        Oração de Paz e Entrega
+      </p>
+      <h3 id="titulo-modal-oracao" class="font-titulo text-2xl sm:text-3xl font-normal text-grafite-escuro">
+        Diante do Eterno
+      </h3>
+      <div class="w-12 h-[1px] bg-grafite-escuro/35 mx-auto my-6"></div>
+
+      <div class="font-subtitulo italic text-xl sm:text-[1.35rem] leading-[1.7] text-grafite space-y-4">
+        <p>
+          “Senhor Deus, meu Pai Eterno, coloco a minha vida diante de Ti neste instante.
+          Acalma o meu coração, silencia todo temor e renova as minhas forças.”
+        </p>
+        <p>
+          “Perdoa as minhas falhas e guia os meus passos segundo a Tua vontade.
+          Eu abro o meu coração para que Jesus Cristo entre, traga paz verdadeira e realize uma novidade de vida na minha história. Amém.”
+        </p>
+      </div>
+
+      <button id="btn-concluir-oracao" type="button" class="mt-8 inline-block font-subtitulo text-sm tracking-[0.2em] uppercase border border-grafite-escuro text-grafite-escuro px-8 py-2.5 rounded-sm hover:bg-grafite-escuro hover:text-white transition-colors duration-300">
+        Amém — Fechar
+      </button>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT PURO -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // 1. Atualiza o ano no rodapé automaticamente
+      const anoSpan = document.getElementById('ano-atual');
+      if (anoSpan) {
+        anoSpan.textContent = new Date().getFullYear();
+      }
+
+      // 2. Menu Responsivo (Hambúrguer)
+      const menuToggle = document.getElementById('menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('icon-open');
+      const iconClose = document.getElementById('icon-close');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function toggleMobileMenu() {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        if (isHidden) {
+          mobileMenu.classList.remove('hidden');
+          mobileMenu.classList.add('flex');
+          iconOpen.classList.add('hidden');
+          iconClose.classList.remove('hidden');
+          menuToggle.setAttribute('aria-expanded', 'true');
+        } else {
+          mobileMenu.classList.add('hidden');
+          mobileMenu.classList.remove('flex');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        }
+      }
+
+      if (menuToggle) {
+        menuToggle.addEventListener('click', toggleMobileMenu);
+      }
+
+      // Fecha o menu mobile ao clicar em um link
+      mobileLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (!mobileMenu.classList.contains('hidden')) {
+            toggleMobileMenu();
+          }
+        });
+      });
+
+      // 3. Modal de Oração Guiada
+      const modalOracao = document.getElementById('modal-oracao');
+      const btnAbrirOracao = document.getElementById('btn-abrir-oracao');
+      const btnFecharOracao = document.getElementById('btn-fechar-oracao');
+      const btnConcluirOracao = document.getElementById('btn-concluir-oracao');
+
+      function abrirModal() {
+        modalOracao.classList.remove('modal-fechado');
+        modalOracao.classList.add('modal-aberto');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function fecharModal() {
+        modalOracao.classList.remove('modal-aberto');
+        modalOracao.classList.add('modal-fechado');
+        document.body.style.overflow = '';
+      }
+
+      if (btnAbrirOracao) btnAbrirOracao.addEventListener('click', abrirModal);
+      if (btnFecharOracao) btnFecharOracao.addEventListener('click', fecharModal);
+      if (btnConcluirOracao) btnConcluirOracao.addEventListener('click', fecharModal);
+
+      // Fecha o modal ao clicar fora do conteúdo
+      modalOracao.addEventListener('click', function (event) {
+        if (event.target === modalOracao) {
+          fecharModal();
+        }
+      });
+
+      // Fecha o modal ao pressionar a tecla ESC
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && modalOracao.classList.contains('modal-aberto')) {
+          fecharModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
